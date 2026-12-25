@@ -4,7 +4,9 @@
 
 A navigation drawer in Java, built with `DrawerLayout`, a `Toolbar` and a `RecyclerView` inside a fragment. Each row opens its own screen.
 
-<!-- shots -->
+| Home | Open drawer | Topic |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" width="220" alt="Home"> | <img src="docs/screenshots/drawer.png" width="220" alt="Open drawer"> | <img src="docs/screenshots/topic.png" width="220" alt="Topic"> |
 
 ## How it works
 

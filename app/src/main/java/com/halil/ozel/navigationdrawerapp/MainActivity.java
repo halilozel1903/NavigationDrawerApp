@@ -1,35 +1,57 @@
 package com.halil.ozel.navigationdrawerapp;
 
-import android.support.v4.widget.DrawerLayout;
-import android.support.v7.app.AppCompatActivity;
+import android.graphics.Color;
 import android.os.Bundle;
-import android.support.v7.widget.Toolbar;
+import android.view.View;
+
+import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
+import androidx.activity.SystemBarStyle;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 
 public class MainActivity extends AppCompatActivity {
 
-
-    private Toolbar toolbar;
-
     @Override
-
     protected void onCreate(Bundle savedInstanceState) {
+        EdgeToEdge.enable(this, SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT));
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        setUpToolbar();
-        setUpDrawer();
-    }
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setTitle(R.string.toolbar_title);
+        toolbar.setSubtitle(R.string.toolbar_subtitle);
 
-    private void setUpToolbar(){
-        toolbar = findViewById(R.id.toolbar);
-        toolbar.setTitle("NawDrawer Örnek");
-        toolbar.setSubtitle("Örnek Uygulama");
-    }
-
-    private void setUpDrawer(){
-
-        NavigationDrawerFragment navFragment = (NavigationDrawerFragment) getSupportFragmentManager().findFragmentById(R.id.fragment);
         DrawerLayout drawerLayout = findViewById(R.id.drawerLayout);
-        navFragment.setUpNavigationDrawer(drawerLayout,toolbar);
+
+        // The toggle opens the drawer from the menu icon and animates the icon.
+        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
+                this, drawerLayout, toolbar, R.string.drawer_open, R.string.drawer_close);
+        drawerLayout.addDrawerListener(toggle);
+        toggle.syncState();
+
+        // The back button closes an open drawer before it leaves the screen.
+        OnBackPressedCallback closeDrawer = new OnBackPressedCallback(drawerLayout.isDrawerOpen(GravityCompat.START)) {
+            @Override
+            public void handleOnBackPressed() {
+                drawerLayout.closeDrawer(GravityCompat.START);
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, closeDrawer);
+        drawerLayout.addDrawerListener(new DrawerLayout.SimpleDrawerListener() {
+            @Override
+            public void onDrawerOpened(@NonNull View drawerView) {
+                closeDrawer.setEnabled(true);
+            }
+
+            @Override
+            public void onDrawerClosed(@NonNull View drawerView) {
+                closeDrawer.setEnabled(false);
+            }
+        });
     }
 }

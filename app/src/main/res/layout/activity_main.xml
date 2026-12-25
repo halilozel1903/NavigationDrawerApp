@@ -1,38 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/activity_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
 
-    <include
+    <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
-        layout="@layout/toolbar">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorPrimary"
+        android:minHeight="?attr/actionBarSize"
+        android:theme="@style/ToolbarTheme" />
 
-    </include>
-
-
-    <android.support.v4.widget.DrawerLayout
+    <androidx.drawerlayout.widget.DrawerLayout
         android:id="@+id/drawerLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/open_drawer_hint"
+            android:textSize="18sp" />
 
-
-        <fragment
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/fragment"
             android:name="com.halil.ozel.navigationdrawerapp.NavigationDrawerFragment"
             android:layout_width="270dp"
             android:layout_height="match_parent"
             android:layout_gravity="start"
-            android:id="@+id/fragment"
-            tools:layout="@layout/fragment_navigation"
-            app:layout="@layout/fragment_navigation"
-            />
+            tools:layout="@layout/fragment_navigation" />
 
-    </android.support.v4.widget.DrawerLayout>
-
+    </androidx.drawerlayout.widget.DrawerLayout>
 </LinearLayout>

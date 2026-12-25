@@ -1,5 +1,12 @@
 <resources>
     <string name="app_name">NavigationDrawerApp</string>
-    <string name="drawer_open">Açık</string>
-    <string name="drawer_close">Kapalı</string>
+    <string name="drawer_open">Open the menu</string>
+    <string name="drawer_close">Close the menu</string>
+    <string name="toolbar_title">Navigation Drawer</string>
+    <string name="toolbar_subtitle">Sample app</string>
+    <string name="open_drawer_hint">Open the menu to choose a topic</string>
+    <string name="linux_commands">Linux commands</string>
+    <string name="linux_file_system">Linux file system</string>
+    <string name="linux_distributions">Linux distributions</string>
+    <string name="linux_vs_windows">Linux vs Windows</string>
 </resources>

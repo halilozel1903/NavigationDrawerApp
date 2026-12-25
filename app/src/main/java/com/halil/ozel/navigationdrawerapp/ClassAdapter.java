@@ -1,87 +1,56 @@
 package com.halil.ozel.navigationdrawerapp;
 
-import android.content.Context;
-import android.content.Intent;
-import android.support.annotation.NonNull;
-import android.support.v7.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import java.util.ArrayList;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
 
-public class ClassAdapter extends RecyclerView.Adapter<ClassAdapter.MyViewHolder>{
+import java.util.List;
+import java.util.function.Consumer;
 
-    Context context;
-    LayoutInflater layoutInflater;
-    ArrayList<NavigationDrawerItem> mDataList;
+public class ClassAdapter extends RecyclerView.Adapter<ClassAdapter.MyViewHolder> {
 
-    ClassAdapter(Context c,ArrayList<NavigationDrawerItem>data){
+    private final List<NavigationDrawerItem> items;
+    private final Consumer<NavigationDrawerItem> onItemClick;
 
-
-        this.context = c;
-        this.layoutInflater = LayoutInflater.from(context);
-        mDataList = data;
+    ClassAdapter(List<NavigationDrawerItem> items, Consumer<NavigationDrawerItem> onItemClick) {
+        this.items = items;
+        this.onItemClick = onItemClick;
     }
 
     @NonNull
     @Override
-    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
-
-        View v = layoutInflater.inflate(R.layout.tek_satir,viewGroup,false);
-        MyViewHolder holder = new MyViewHolder(v);
-
-        return holder;
+    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        LayoutInflater inflater = LayoutInflater.from(parent.getContext());
+        return new MyViewHolder(inflater.inflate(R.layout.drawer_row, parent, false));
     }
 
     @Override
-    public void onBindViewHolder(@NonNull MyViewHolder myViewHolder, int i) {
-
-
-        NavigationDrawerItem tiklanilan = mDataList.get(i);
-        myViewHolder.setData(tiklanilan,i);
+    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+        NavigationDrawerItem item = items.get(position);
+        holder.title.setText(item.title());
+        holder.icon.setImageResource(item.icon());
+        holder.itemView.setOnClickListener(view -> onItemClick.accept(item));
     }
 
     @Override
     public int getItemCount() {
-        return mDataList.size();
+        return items.size();
     }
 
-    class MyViewHolder extends RecyclerView.ViewHolder{
+    static class MyViewHolder extends RecyclerView.ViewHolder {
 
-        TextView baslik;
-        ImageView resim;
+        final TextView title;
+        final ImageView icon;
 
-        public MyViewHolder(@NonNull View itemView) {
+        MyViewHolder(@NonNull View itemView) {
             super(itemView);
-            baslik = itemView.findViewById(R.id.title);
-            resim = itemView.findViewById(R.id.imgIcon);
-
-            itemView.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-
-
-
-                    if (baslik.getText().toString().equals("Linux Komutları")){
-
-                        Intent intent = new Intent(context,Main2Activity.class);
-                        context.startActivity(intent);
-                    }
-
-                }
-            });
-        }
-
-        public void setData(NavigationDrawerItem tiklanilan, int i) {
-
-            this.baslik.setText(tiklanilan.getBaslik());
-            this.resim.setImageResource(tiklanilan.getResimID());
-
+            title = itemView.findViewById(R.id.title);
+            icon = itemView.findViewById(R.id.imgIcon);
         }
     }
-
-
 }
